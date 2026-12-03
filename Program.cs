@@ -3,7 +3,9 @@ Console.WriteLine("Console Blackjack");
 
 void PlayAgain();
 {
-    if (string play == "Y" == "y" );
+string play();
+
+    if ( play == "Y" && play == "y" );
     {
         Console.WriteLine("dvd"); 
     }
