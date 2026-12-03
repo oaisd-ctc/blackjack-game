@@ -1,7 +1,8 @@
 Random rng = new Random();
 
 
-int hand = DrawCard() + DrawCard();
+int hand = 0;
+hand = DrawCard() + DrawCard();
 Console.WriteLine("Total: " + hand);
 
 if (hand == 21)
@@ -15,10 +16,6 @@ while (hand < 21 && bl("Do you want to hit or stand"))
     Console.WriteLine("Total: " + hand);
 }
 
-// if (hand == 21)
-// {
-//     Console.WriteLine("Black Jack");
-// }
 if (hand > 21)
 {
     Console.WriteLine("You busted");
@@ -31,7 +28,7 @@ else
 
 int DrawCard()
 {
-    int card = rng.Next(2, 14);
+    int card = rng.Next(2, 15);
 
     if (card == 11)
     {
@@ -47,6 +44,18 @@ int DrawCard()
     {
         Console.WriteLine("K");
         return 10;
+    }
+    if (card == 14)
+    {
+        Console.WriteLine("A");
+        if (hand <= 10)
+        {
+            return 11;
+        }
+        else
+        {
+            return 1;
+        }
     }
 
     Console.WriteLine(card);
