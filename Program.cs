@@ -2,29 +2,32 @@ Random rng = new Random();
 
 
 int hand = 0;
-hand = DrawCard() + DrawCard();
-Console.WriteLine("Total: " + hand);
 
-if (hand == 21)
+void playBj()
 {
-    Console.WriteLine("Black Jack");
-}
-
-while (hand < 21 && bl("Do you want to hit or stand"))
-{
-    hand = hand + DrawCard();
+    hand = DrawCard() + DrawCard();
     Console.WriteLine("Total: " + hand);
-}
 
-if (hand > 21)
-{
-    Console.WriteLine("You busted");
-}
-else
-{
-    Console.WriteLine("You stand with " + hand);
-}
+    if (hand == 21)
+    {
+        Console.WriteLine("Black Jack");
+    }
 
+    while (hand < 21 && bl("Do you want to hit or stand"))
+    {
+        hand = hand + DrawCard();
+        Console.WriteLine("Total: " + hand);
+    }
+
+    if (hand > 21)
+    {
+        Console.WriteLine("You busted");
+    }
+    else
+    {
+        Console.WriteLine("You stand with " + hand);
+    }
+}
 
 int DrawCard()
 {
