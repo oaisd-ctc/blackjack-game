@@ -4,10 +4,28 @@ Random rng = new Random();
 int hand = DrawCard() + DrawCard();
 Console.WriteLine("Total: " + hand);
 
+while (hand < 21 && bl("Do you want to hit or stand"))
+{
+    hand = hand + DrawCard();
+    Console.WriteLine("Total: " + hand);
+}
+
+if (hand == 21)
+{
+    Console.WriteLine("Black Jack");
+}
+else if (hand > 21)
+{
+    Console.WriteLine("You busted");
+}
+else
+{
+    Console.WriteLine("You stand with " + hand);
+}
+
 
 int DrawCard()
 {
-    
     int card = rng.Next(2, 14);
 
     if (card == 11)
@@ -29,33 +47,21 @@ int DrawCard()
     Console.WriteLine(card);
     return card;
 }
-if (hand == 21)
+
+static bool bl(string HS)
 {
-    Console.WriteLine("Black Jack");
-}
-else if (hand <= 20)
-{
-    while (bl("Do you want to hit or stand"))
-    { }
-    static bool bl(string HS)
+    while (true)
     {
-        while (true)
+        Console.WriteLine($"{HS} (h/s): ");
+        switch (Console.ReadLine())
         {
-            Console.WriteLine($"{HS} (h/s): ");
-            switch (Console.ReadLine())
-            {
-                case "h":
-                    return true;
-                case "s":
-                    return false;
-                default:
-                    Console.WriteLine("type h or s");
-                    break;
-            }
+            case "h":
+                return true;
+            case "s":
+                return false;
+            default:
+                Console.WriteLine("type h or s");
+                break;
         }
     }
-}
-else
-{
-    Console.WriteLine("You busted");
 }
