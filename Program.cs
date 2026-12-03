@@ -62,22 +62,22 @@ static bool bl(string HS)
                 return false;
             default:
                 Console.WriteLine("type h or s");
-                playAgain();
                 break;
         }
     }
 }
 
-static void playAgain(string[] args)
+static void playGame(string[] args)
 {
     string play;
     do
     {
-        // call function of game in this line
+       playBj();
         Console.WriteLine("Would you like to play again? (y/n)");
         play = Console.ReadLine();
     } while (play == "y" || play == "Y"); 
 }
+
 
 
 
