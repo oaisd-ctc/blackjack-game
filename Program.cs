@@ -7,7 +7,7 @@ Console.WriteLine("Total: " + hand);
 
 int DrawCard()
 {
-    
+
     int card = rng.Next(2, 14);
 
     if (card == 11)
