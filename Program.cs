@@ -6,10 +6,16 @@ Random rng = new Random();
 
 
 int hand = 0;
+int handAces = 0;
+int chips = 100;
 
 void playBj()
 {
-    hand = DrawCard() + DrawCard();
+    int bet = getBet();
+    hand = 0;
+    handAces = 0;
+    hand = AddCard(hand, ref handAces);
+    hand = AddCard(hand, ref handAces);
     Console.WriteLine("Total: " + hand);
 
     if (hand == 21)
@@ -19,18 +25,72 @@ void playBj()
 
     while (hand < 21 && bl("Do you want to hit or stand"))
     {
-        hand = hand + DrawCard();
+        hand = AddCard(hand, ref handAces);
         Console.WriteLine("Total: " + hand);
     }
 
     if (hand > 21)
     {
         Console.WriteLine("You busted");
+        chips = chips - bet;
     }
     else
     {
         Console.WriteLine("You stand with " + hand);
+
+        int dealerTotal = dealer();
+        if (dealerTotal > 21)
+        {
+            Console.WriteLine("Dealer busted, you win");
+            chips = chips + bet;
+        }
+        else if (hand > dealerTotal)
+        {
+            Console.WriteLine("You win");
+            chips = chips + bet;
+        }
+        else if (hand == dealerTotal)
+        {
+            Console.WriteLine("Push");
+        }
+        else
+        {
+            Console.WriteLine("Dealer wins");
+            chips = chips - bet;
+        }
     }
+
+    Console.WriteLine("Chips: " + chips);
+}
+
+int getBet()
+{
+    while (true)
+    {
+        Console.WriteLine($"You have {chips} chips. How much do you bet?");
+        if (int.TryParse(Console.ReadLine(), out int bet) && bet > 0 && bet <= chips)
+        {
+            return bet;
+        }
+        Console.WriteLine($"Enter a number from 1 to {chips}");
+    }
+}
+
+// Adds a card to a hand. Aces count as 11, but drop to 1 if the hand would bust.
+int AddCard(int total, ref int aces)
+{
+    int card = DrawCard();
+    if (card == 11)
+    {
+        aces++;
+    }
+    total = total + card;
+    while (total > 21 && aces > 0)
+    {
+        total = total - 10;
+        aces--;
+    }
+    return total;
 }
 
 int DrawCard()
@@ -55,14 +115,7 @@ int DrawCard()
     if (card == 14)
     {
         Console.WriteLine("A");
-        if (hand <= 10)
-        {
-            return 11;
-        }
-        else
-        {
-            return 1;
-        }
+        return 11;
     }
 
     Console.WriteLine(card);
@@ -87,14 +140,36 @@ bool bl(string HS)
     }
 }
 
+int dealer()
+{
+    int dealerHand = 0;
+    int dealerAces = 0;
+    dealerHand = AddCard(dealerHand, ref dealerAces);
+    dealerHand = AddCard(dealerHand, ref dealerAces);
+    Console.WriteLine("Dealer total: " + dealerHand);
+
+    while (dealerHand < 17)
+    {
+        dealerHand = AddCard(dealerHand, ref dealerAces);
+        Console.WriteLine("Dealer total: " + dealerHand);
+    }
+
+    return dealerHand;
+}
+
 void playGame()
 {
     string play;
     do
     {
-       playBj();
+        playBj();
+        if (chips <= 0)
+        {
+            Console.WriteLine("You're out of chips. Game over");
+            break;
+        }
         Console.WriteLine("Would you like to play again? (y/n)");
         play = Console.ReadLine();
-    } while (play == "y" || play == "Y"); 
+    } while (play == "y" || play == "Y");
 }
 playGame();
