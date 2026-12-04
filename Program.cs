@@ -1,3 +1,4 @@
+
 Random rng = new Random();
 
 
@@ -81,4 +82,37 @@ static bool bl(string HS)
                 break;
         }
     }
+}
+
+static void playGame(string[] args)
+{
+    string play;
+    do
+    {
+       playBj();
+        Console.WriteLine("Would you like to play again? (y/n)");
+        play = Console.ReadLine();
+    } while (play == "y" || play == "Y"); 
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
 }
