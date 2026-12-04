@@ -1,4 +1,7 @@
 
+
+
+
 Random rng = new Random();
 
 
@@ -66,7 +69,7 @@ int DrawCard()
     return card;
 }
 
-static bool bl(string HS)
+bool bl(string HS)
 {
     while (true)
     {
@@ -84,7 +87,7 @@ static bool bl(string HS)
     }
 }
 
-static void playGame(string[] args)
+void playGame()
 {
     string play;
     do
@@ -94,25 +97,4 @@ static void playGame(string[] args)
         play = Console.ReadLine();
     } while (play == "y" || play == "Y"); 
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-}
+playGame();
